@@ -1,0 +1,18 @@
+<section class="shell space">
+  <div class="catalog-head{% if collection.image %} catalog-split{% endif %}">
+    <div><span class="eyebrow">The collection</span><h1>{{ collection.title | escape }}</h1><div class="prose">{{ collection.description }}</div></div>
+    {% if collection.image %}<div class="frame">{% render 'photo', photo: collection.image, sizes: '(max-width: 749px) 100vw, 50vw' %}</div>{% endif %}
+  </div>
+  <form method="get" action="{{ collection.url }}" class="facet-bar">
+    <div class="row facets">{% render 'filters', filters: collection.filters %}</div>
+    <div class="row sort-controls">{% render 'sort', results: collection %}<button class="btn outline">Apply</button></div>
+  </form>
+  {% paginate collection.products by section.settings.page_size %}
+    <p class="micro muted">{{ collection.products_count }} products</p>
+    <div class="grid">{% for item in collection.products %}{% render 'card', item:item %}{% else %}<p>No products match these filters. <a class="under" href="{{ collection.url }}">Clear filters</a></p>{% endfor %}</div>
+    {% render 'paginate', paginate:paginate %}
+  {% endpaginate %}
+</section>
+{% schema %}
+{"name":"Collection","settings":[{"type":"range","id":"page_size","label":"Products per page","min":6,"max":36,"step":3,"default":12}]}
+{% endschema %}

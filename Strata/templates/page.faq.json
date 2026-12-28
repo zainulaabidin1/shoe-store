@@ -1,0 +1,35 @@
+{
+  "sections": {
+    "1": {
+      "type": "page"
+    },
+    "2": {
+      "type": "faq",
+      "settings": {},
+      "blocks": {
+        "fit": {
+          "type": "answer",
+          "settings": {
+            "title": "How do I choose a size?",
+            "copy": "<p>Measure both feet while standing and use the longer measurement to compare with the brand\u2019s size chart. Check the product page for style-specific fit notes.</p>"
+          }
+        },
+        "care": {
+          "type": "answer",
+          "settings": {
+            "title": "How should I clean my sneakers?",
+            "copy": "<p>Follow the care directions for your pair. For most mesh uppers, use a damp cloth and let the shoes air dry.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "fit",
+        "care"
+      ]
+    }
+  },
+  "order": [
+    "1",
+    "2"
+  ]
+}

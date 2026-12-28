@@ -1,0 +1,25 @@
+{% assign accessories = section.settings.products %}
+{% if accessories == blank and recommendations.performed %}{% assign accessories = recommendations.products %}{% endif %}
+{% capture accessory_cards %}{% render 'add-on-list', items:accessories, main:product, key:section.id %}{% endcapture %}
+{% assign accessory_cards = accessory_cards | strip %}
+{% if accessory_cards != blank %}
+  <section class="accessories shell space" aria-label="{{ section.settings.title | escape }}">
+    <div class="section-heading">
+      {% if section.settings.eyebrow != blank %}<span class="eyebrow">{{ section.settings.eyebrow | escape }}</span>{% endif %}
+      <h2>{{ section.settings.title | escape }}</h2>
+    </div>
+    <div class="accessory-grid">{{ accessory_cards }}</div>
+  </section>
+{% elsif section.settings.automatic and section.settings.products == blank and product %}
+  {% unless recommendations.performed %}
+  <product-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&amp;product_id={{ product.id }}&amp;limit=4&amp;intent=complementary"></product-recommendations>
+  {% endunless %}
+{% endif %}
+{% schema %}
+{"name":"Product add-ons","settings":[
+ {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Accessories"},
+ {"type":"text","id":"title","label":"Heading","default":"Complete the kit"},
+ {"type":"product_list","id":"products","label":"Choose add-on products","limit":4},
+ {"type":"checkbox","id":"automatic","label":"Use complementary products when no selection is set","default":true,"info":"Configure complementary products in Shopify Search & Discovery."}
+],"presets":[{"name":"Product add-ons"}],"enabled_on":{"templates":["product"]}}
+{% endschema %}

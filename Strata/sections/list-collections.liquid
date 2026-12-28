@@ -1,0 +1,14 @@
+<section class="shell space">
+  <div class="section-heading"><h1>Collections</h1></div>
+  {% paginate collections by 12 %}
+    <div class="grid">
+      {% for item in collections %}
+      <article class="card"><a href="{{ item.url }}"><div class="card-frame">{% render 'photo', photo:item.featured_image, alt:item.title, sizes:'(max-width: 749px) 50vw, 33vw' %}</div><h2>{{ item.title | escape }}</h2></a></article>
+      {% else %}<p>Collections are coming soon.</p>{% endfor %}
+    </div>
+    {% render 'paginate', paginate:paginate %}
+  {% endpaginate %}
+</section>
+{% schema %}
+{"name":"Collections list"}
+{% endschema %}

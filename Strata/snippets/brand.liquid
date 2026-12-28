@@ -1,0 +1,8 @@
+<a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
+  {% if settings.logo %}
+    {{ settings.logo | image_url: width: 480 | image_tag: widths: '160, 320, 480', loading: 'lazy', alt: shop.name }}
+  {% else %}
+    <svg aria-hidden="true" width="46" height="28" viewBox="0 0 46 28" fill="currentColor"><path d="M0 27 17 3Q19 0 23 0H46L40 8H22L9 27Z"/><path d="M13 27 25 11h14L29 24Q27 27 23 27Z"/></svg>
+    <span>{{ settings.brand | default: shop.name | escape }}</span><sup>®</sup>
+  {% endif %}
+</a>

@@ -1,0 +1,21 @@
+{% if menu.links.size > 0 %}
+  {% for link in menu.links %}
+    {% if link.links.size > 0 %}
+      <details><summary>{{ link.title | escape }} {% render 'icon', icon:'chevron' %}</summary>
+        <div class="dropdown"><a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {% for sub in link.links %}<a href="{{ sub.url }}">{{ sub.title | escape }}</a>
+          {% for leaf in sub.links %}<a class="muted" href="{{ leaf.url }}">— {{ leaf.title | escape }}</a>{% endfor %}
+        {% endfor %}</div>
+      </details>
+    {% else %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endif %}
+  {% endfor %}
+{% else %}
+  <details><summary>Shop {% render 'icon', icon:'chevron' %}</summary>
+    <div class="dropdown"><a href="{{ routes.all_products_collection_url }}">Shop all</a>
+    {% for item in collections limit: 6 %}<a href="{{ item.url }}">{{ item.title | escape }}</a>{% endfor %}
+    <a href="{{ routes.root_url }}#lineup">Featured footwear</a></div>
+  </details>
+  <a href="{{ routes.all_products_collection_url }}?sort_by=created-descending">New Arrivals</a>
+  <a href="{{ routes.root_url }}#technology">Technology</a>
+  <a href="{{ routes.root_url }}#story">Our Story</a>
+{% endif %}

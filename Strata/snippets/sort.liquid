@@ -1,0 +1,7 @@
+<label class="row sort">
+  <span class="micro muted">Sort by</span>
+  {% assign current_sort = results.sort_by | default: results.default_sort_by %}
+  <select name="sort_by">
+    {% for opt in results.sort_options %}<option value="{{ opt.value }}"{% if opt.value == current_sort %} selected{% endif %}>{{ opt.name | escape }}</option>{% endfor %}
+  </select>
+</label>

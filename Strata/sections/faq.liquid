@@ -1,0 +1,13 @@
+<section class="shell space faq">
+  <div class="section-heading"><span class="eyebrow">{{ section.settings.kicker | escape }}</span><h2>{{ section.settings.title | escape }}</h2></div>
+  <div>
+    {% for block in section.blocks %}
+    <details class="accordion" {{ block.shopify_attributes }}><summary>{{ block.settings.title | escape }} {% render 'icon', icon:'plus' %}</summary><div class="prose">{{ block.settings.copy }}</div></details>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{"name":"FAQ","settings":[{"type":"text","id":"kicker","label":"Eyebrow","default":"Support"},{"type":"text","id":"title","label":"Heading","default":"Good to know"}],
+"blocks":[{"type":"answer","name":"Question","settings":[{"type":"text","id":"title","label":"Question"},{"type":"richtext","id":"copy","label":"Answer"}]}],
+"presets":[{"name":"FAQ","blocks":[{"type":"answer","settings":{"title":"How do I choose a size?","copy":"<p>Measure both feet while standing and use the longer measurement to compare with the size guide on the product page.</p>"}}]}]}
+{% endschema %}

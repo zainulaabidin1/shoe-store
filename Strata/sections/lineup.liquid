@@ -1,0 +1,36 @@
+{% assign assortment = section.settings.collection | default: collections.all %}
+{% assign feature = section.settings.product %}
+{% if feature == blank and section.settings.single and assortment.products_count == 1 %}
+  {% assign feature = assortment.products.first %}
+{% endif %}
+<section class="shell space" id="lineup">
+  <div class="section-heading between" data-reveal>
+    <div><span class="eyebrow">{{ section.settings.kicker | escape }}</span><h2>{{ section.settings.title | escape }}</h2></div>
+    {% unless feature %}<a class="under row" href="{{ assortment.url | default: routes.all_products_collection_url }}">Shop all {% render 'icon', icon: 'right' %}</a>{% endunless %}
+  </div>
+  {% if feature %}
+    {% render 'product-stage', item: feature, key: section.id %}
+  {% else %}
+    <div class="grid">
+      {% for item in assortment.products limit: section.settings.limit %}
+        {% render 'card', item: item %}
+      {% else %}
+        {% if settings.demo %}
+          {% render 'sample-card', asset: 'glacier', name: 'Glacier / Cobalt', badge: 'New drop' %}
+          {% render 'sample-card', asset: 'carbon', name: 'Carbon / Silver' %}
+          {% render 'sample-card', asset: 'sand', name: 'Sand / Ember' %}
+        {% else %}<p>Products are coming soon.</p>{% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% schema %}
+{"name":"Featured footwear","settings":[
+ {"type":"text","id":"kicker","label":"Eyebrow","default":"The lineup"},
+ {"type":"text","id":"title","label":"Heading","default":"Find your stride"},
+ {"type":"collection","id":"collection","label":"Collection"},
+ {"type":"product","id":"product","label":"Feature a single product"},
+ {"type":"checkbox","id":"single","label":"Show purchase form for a one-product collection","default":true},
+ {"type":"range","id":"limit","label":"Product limit","min":3,"max":12,"step":1,"default":3}
+],"presets":[{"name":"Featured footwear"}]}
+{% endschema %}

@@ -1,0 +1,17 @@
+<section class="shell space">
+  <div class="section-heading"><span class="eyebrow">From the studio</span><h1>{{ blog.title | escape }}</h1></div>
+  {% paginate blog.articles by 9 %}
+  <div class="grid">
+    {% for item in blog.articles %}
+      <article class="journal"><a href="{{ item.url }}">
+        <div class="frame editorial-frame">{% render 'photo', photo:item.image, alt:item.title, sizes:'(max-width: 749px) 100vw, 33vw' %}</div>
+        <p class="micro muted">{{ item.published_at | date: '%B %d, %Y' }}</p><h2>{{ item.title | escape }}</h2>
+      </a><p>{{ item.excerpt_or_content | strip_html | truncatewords: 25 | escape }}</p></article>
+    {% else %}<p>Studio stories are coming soon.</p>{% endfor %}
+  </div>
+  {% render 'paginate', paginate:paginate %}
+  {% endpaginate %}
+</section>
+{% schema %}
+{"name":"Journal"}
+{% endschema %}

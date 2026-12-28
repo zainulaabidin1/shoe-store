@@ -1,0 +1,24 @@
+<article class="shell space">
+  <header class="narrow"><a href="{{ blog.url }}" class="under micro">{{ blog.title | escape }}</a><h1>{{ article.title | escape }}</h1><p class="muted micro">{{ article.published_at | date: '%B %d, %Y' }} · {{ article.author | escape }}</p></header>
+  {% if article.image %}<div class="frame article-image">{% render 'photo', photo:article.image, alt:article.title %}</div>{% endif %}
+  <div class="narrow prose">{{ article.content }}</div>
+  {% if blog.comments_enabled? %}
+    <section class="narrow space"><h2>Comments</h2>
+      {% paginate article.comments by 10 %}
+        {% for comment in article.comments %}<div class="comment"><strong>{{ comment.author | escape }}</strong><p>{{ comment.content }}</p></div>{% endfor %}
+        {% render 'paginate', paginate:paginate %}
+      {% endpaginate %}
+      {% form 'new_comment', article, class:'stack' %}
+        {% if form.posted_successfully? %}<p role="status">Your comment was submitted.{% if blog.moderated? %} It will appear after review.{% endif %}</p>{% endif %}
+        {{ form.errors | default_errors }}
+        <label>Name<input name="comment[author]" value="{{ form.author | escape }}" autocomplete="name" required></label>
+        <label>Email<input name="comment[email]" type="email" value="{{ form.email | escape }}" autocomplete="email" required></label>
+        <label>Comment<textarea name="comment[body]" rows="5" required>{{ form.body | escape }}</textarea></label>
+        <button class="btn">Post comment</button>
+      {% endform %}
+    </section>
+  {% endif %}
+</article>
+{% schema %}
+{"name":"Journal article"}
+{% endschema %}

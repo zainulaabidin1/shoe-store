@@ -1,0 +1,8 @@
+<article class="shell narrow space">
+  {% if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+  <h1>{{ page.title | escape }}</h1>
+  <div class="prose">{{ page.content }}</div>
+</article>
+{% schema %}
+{"name":"Page content","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow"}]}
+{% endschema %}

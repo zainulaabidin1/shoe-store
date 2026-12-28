@@ -1,0 +1,10 @@
+<div data-quick-content>
+  <div class="quick-preview">{% render 'photo', photo: product.featured_image, sizes: '480px', alt: product.title %}</div>
+  <p class="eyebrow">{{ product.type | escape }}</p>
+  <h3>{{ product.title | escape }}</h3>
+  {% render 'buy', item: product, key: section.id %}
+  <a class="under" href="{{ product.url }}">View full product details</a>
+</div>
+{% schema %}
+{"name":"Quick shop"}
+{% endschema %}

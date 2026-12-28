@@ -1,0 +1,24 @@
+[
+ {"name":"theme_info","theme_name":"Strata","theme_version":"1.1.1","theme_author":"Strata Studio","theme_documentation_url":"https://help.shopify.com/en/manual/online-store/themes/customizing-themes","theme_support_url":"https://help.shopify.com/en/manual/online-store/themes"},
+ {"name":"Brand","settings":[
+ {"type":"image_picker","id":"logo","label":"Logo"},
+ {"type":"text","id":"brand","label":"Wordmark","default":"Strata","info":"Clear to use your shop name."},
+ {"type":"image_picker","id":"favicon","label":"Favicon"},
+ {"type":"select","id":"display","label":"Headings","default":"Oswald","options":[{"label":"Oswald","value":"Oswald"},{"label":"Space Grotesk","value":"Space Grotesk"},{"label":"Inter","value":"Inter"}]},
+ {"type":"select","id":"body","label":"Body","default":"Inter","options":[{"label":"Inter","value":"Inter"},{"label":"Space Grotesk","value":"Space Grotesk"}]},
+ {"type":"color","id":"paper","label":"Background","default":"#f8f8f7"},
+ {"type":"color","id":"surface","label":"Image frames","default":"#f0f0ee"},
+ {"type":"color","id":"ink","label":"Text and buttons","default":"#111111"},
+ {"type":"color","id":"accent","label":"Highlights","default":"#1f4bff"},
+ {"type":"checkbox","id":"motion","label":"Scroll and reveal effects","default":true}
+ ]},
+ {"name":"Shopping","settings":[
+ {"type":"select","id":"ratio","label":"Product frames","options":[{"label":"Portrait","value":"4 / 5"},{"label":"Square","value":"1 / 1"}],"default":"4 / 5"},
+ {"type":"select","id":"fit","label":"Product image fit","options":[{"label":"Fill","value":"cover"},{"label":"Show whole shoe","value":"contain"}],"default":"cover"},
+ {"type":"range","id":"low","min":0,"max":15,"step":1,"default":4,"label":"Low stock threshold"},
+ {"type":"page","id":"size_guide","label":"Size chart page"},
+ {"type":"page","id":"contact","label":"Contact page"},
+ {"type":"checkbox","id":"wishlist","label":"Show saved items","default":true},
+ {"type":"checkbox","id":"demo","label":"Show sample shoes in empty featured grids","default":true,"info":"Samples open a preview and cannot be purchased."}
+ ]}
+]

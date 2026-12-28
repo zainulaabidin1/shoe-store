@@ -1,0 +1,14 @@
+<section class="shell narrow contact">
+  {% form 'contact', class:'stack' %}
+    {% if form.posted_successfully? %}<p role="status">Thanks for reaching out. We’ve received your message.</p>{% endif %}
+    {{ form.errors | default_errors }}
+    <label>Name<input name="contact[name]" autocomplete="name" value="{{ form.name | default: customer.name | escape }}"></label>
+    <label>Email<input name="contact[email]" type="email" autocomplete="email" value="{{ form.email | default: customer.email | escape }}" required></label>
+    <label>Order number (optional)<input name="contact[order_number]"></label>
+    <label>How can we help?<textarea name="contact[body]" rows="7" required>{{ form.body | escape }}</textarea></label>
+    <button class="btn">Send message {% render 'icon', icon:'right' %}</button>
+  {% endform %}
+</section>
+{% schema %}
+{"name":"Contact form","presets":[{"name":"Contact form"}]}
+{% endschema %}

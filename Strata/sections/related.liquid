@@ -1,0 +1,10 @@
+<product-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&amp;product_id={{ product.id }}&amp;limit=3">
+  {% if recommendations.performed and recommendations.products_count > 0 %}
+    <section class="shell space"><div class="section-heading"><h2>{{ section.settings.title | escape }}</h2></div>
+      <div class="grid">{% for item in recommendations.products %}{% render 'card', item: item %}{% endfor %}</div>
+    </section>
+  {% endif %}
+</product-recommendations>
+{% schema %}
+{"name":"Related products","settings":[{"type":"text","id":"title","label":"Heading","default":"You may also like"}],"presets":[{"name":"Related products"}]}
+{% endschema %}

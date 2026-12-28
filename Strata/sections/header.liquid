@@ -1,0 +1,30 @@
+{% if section.settings.notice != blank %}
+<div class="notice">
+  <a href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.notice | escape }} {% render 'icon', icon:'right' %}</a>
+</div>
+{% endif %}
+<header class="mast">
+  <button class="mobile" data-open="Menu" aria-label="Menu">{% render 'icon', icon:'menu' %}</button>
+  {% render 'brand' %}
+  <nav class="desktop">{% render 'nav', menu:section.settings.menu %}</nav>
+  <div class="utilities row">
+    <a href="{{ routes.search_url }}" data-open="Search" aria-label="Search">{% render 'icon', icon:'search' %}</a>
+    {% if shop.customer_accounts_enabled %}<a class="desktop" href="{{ routes.account_url }}" aria-label="Account">{% render 'icon', icon:'person' %}</a>{% endif %}
+    {% if settings.wishlist %}<button class="desktop" data-open="Saved" aria-label="Saved items">{% render 'icon', icon:'heart' %}</button>{% endif %}
+    <a class="row bag-link" data-open="Cart" href="{{ routes.cart_url }}">{% render 'icon', icon:'bag' %}<span><span class="desktop">Bag </span>(<span data-count>{{ cart.item_count }}</span>)</span></a>
+  </div>
+</header>
+<dialog id="Menu" aria-label="Menu">
+  {% render 'panel-title', title:'Menu' %}
+  <nav class="stack">{% render 'nav', menu:section.settings.menu %}
+    {% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">Account</a>{% endif %}
+    {% if settings.wishlist %}<button data-open="Saved">Saved items</button>{% endif %}
+  </nav>
+</dialog>
+{% schema %}
+{"name":"Header","class":"header-shell","settings":[
+ {"type":"text","id":"notice","label":"Announcement","default":"The Aeris 01 collection is here. Shop now"},
+ {"type":"url","id":"link","label":"Announcement link"},
+ {"type":"link_list","id":"menu","label":"Main menu"}
+]}
+{% endschema %}

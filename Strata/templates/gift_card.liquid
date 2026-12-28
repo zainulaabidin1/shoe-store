@@ -1,0 +1,15 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>{% render 'head' %}{{ content_for_header }}</head>
+<body><main class="shell narrow space">
+  {% render 'brand' %}
+  <h1>Your gift card</h1>
+  <p>{{ gift_card.balance | money_with_currency }} remaining</p>
+  {% if gift_card.enabled and gift_card.expired == false %}
+    <label>Gift card code<input readonly value="{{ gift_card.code | format_code | escape }}"></label>
+    {% if gift_card.expires_on %}<p>Expires {{ gift_card.expires_on | date: '%B %d, %Y' }}</p>{% endif %}
+    <a href="{{ shop.url }}" class="btn">Shop now</a>
+  {% else %}<p>This gift card is no longer active.</p>{% endif %}
+</main></body>
+</html>

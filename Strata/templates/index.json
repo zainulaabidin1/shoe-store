@@ -1,0 +1,105 @@
+{
+  "sections": {
+    "1": {
+      "type": "launch",
+      "settings": {},
+      "blocks": {
+        "glacier": {
+          "type": "campaign",
+          "settings": {}
+        },
+        "carbon": {
+          "type": "campaign",
+          "settings": {
+            "art": "onyx",
+            "colorway": "Carbon / Silver",
+            "swatch": "#252527"
+          }
+        },
+        "sand": {
+          "type": "campaign",
+          "settings": {
+            "art": "ember",
+            "colorway": "Sand / Ember",
+            "swatch": "#d94f21"
+          }
+        }
+      },
+      "block_order": [
+        "glacier",
+        "carbon",
+        "sand"
+      ]
+    },
+    "2": {
+      "type": "lineup"
+    },
+    "3": {
+      "type": "technology",
+      "settings": {},
+      "blocks": {
+        "upper": {
+          "type": "chapter",
+          "settings": {}
+        },
+        "sole": {
+          "type": "chapter",
+          "settings": {
+            "art": "glacier",
+            "label": "Midsole",
+            "title": "A smoother toe-off.",
+            "copy": "<p>A curved sole rolls forward as you move from landing to toe-off.</p>"
+          }
+        },
+        "grip": {
+          "type": "chapter",
+          "settings": {
+            "art": "run",
+            "label": "Outsole",
+            "title": "Grip where you land.",
+            "copy": "<p>Rubber covers the heel and forefoot where the outsole meets the pavement.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "upper",
+        "sole",
+        "grip"
+      ]
+    },
+    "4": {
+      "type": "editorial"
+    },
+    "5": {
+      "type": "faq",
+      "settings": {},
+      "blocks": {
+        "fit": {
+          "type": "answer",
+          "settings": {
+            "title": "How do I choose a size?",
+            "copy": "<p>Measure both feet while standing and use the longer measurement to compare with the brand\u2019s size chart. Check the product page for style-specific fit notes.</p>"
+          }
+        },
+        "care": {
+          "type": "answer",
+          "settings": {
+            "title": "How should I clean my sneakers?",
+            "copy": "<p>Follow the care directions for your pair. For most mesh uppers, use a damp cloth and let the shoes air dry.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "fit",
+        "care"
+      ]
+    }
+  },
+  "order": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ]
+}

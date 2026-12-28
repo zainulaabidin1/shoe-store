@@ -1,0 +1,47 @@
+<div data-bag-content data-bag-count="{{ cart.item_count }}">
+{% if cart.empty? %}
+  <div class="empty"><h2>Your bag is empty</h2><a class="btn" href="{{ routes.all_products_collection_url }}">Explore the lineup {% render 'icon', icon:'right' %}</a></div>
+{% else %}
+  <form action="{{ routes.cart_url }}" method="post" class="bag-form" data-cart-form>
+    <div class="bag-items">
+      {% for item in cart.items %}
+        <article class="bag-item">
+          <a class="cart-image frame" href="{{ item.url }}">{% render 'photo', photo:item.image, alt:item.product.title, sizes:'128px' %}</a>
+          <div class="bag-details">
+            <a href="{{ item.url }}"><strong>{{ item.product.title | escape }}</strong></a>
+            {% unless item.product.has_only_default_variant %}<div class="muted">{{ item.variant.title | escape }}</div>{% endunless %}
+            {% if item.selling_plan_allocation %}<div class="muted">{{ item.selling_plan_allocation.selling_plan.name | escape }}</div>{% endif %}
+            {% for prop in item.properties %}
+              {% assign first = prop.first | slice: 0 %}
+              {% if prop.last != blank and first != '_' %}<div class="muted">{{ prop.first | escape }} · {{ prop.last | escape }}</div>{% endif %}
+            {% endfor %}
+            <div class="row">
+              <div class="quantity row">
+                <button type="button" data-quantity="-1" aria-label="Decrease quantity">−</button>
+                <input type="number" name="updates[]" min="0" value="{{ item.quantity }}" aria-label="Quantity for {{ item.product.title | escape }}" data-key="{{ item.key }}">
+                <button type="button" data-quantity="1" aria-label="Increase quantity">+</button>
+              </div>
+              <a class="under micro" href="{{ item.url_to_remove }}" data-remove="{{ item.key }}">Remove</a>
+            </div>
+          </div>
+          <div class="price bag-price">
+            <strong>{{ item.final_line_price | money }}</strong>
+            {% if item.original_line_price > item.final_line_price %}<s>{{ item.original_line_price | money }}</s>{% endif %}
+            {% if item.unit_price_measurement %}<span class="muted">{{ item.unit_price | unit_price_with_measurement: item.unit_price_measurement }}</span>{% endif %}
+            {% for discount in item.line_level_discount_allocations %}<small>{{ discount.discount_application.title | escape }}</small>{% endfor %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    <div class="bag-total stack">
+      {% for discount in cart.cart_level_discount_applications %}<div class="between"><span>{{ discount.title | escape }}</span><span>−{{ discount.total_allocated_amount | money }}</span></div>{% endfor %}
+      <div class="between price"><strong>Subtotal</strong><strong>{{ cart.total_price | money_with_currency }}</strong></div>
+      <p class="muted">Shipping and any applicable taxes are calculated at checkout.</p>
+      <p class="form-error" role="status"></p>
+      <button class="btn" type="submit" name="checkout">Checkout {% render 'icon', icon:'right' %}</button>
+      <button class="btn outline cart-update" type="submit" name="update">Update bag</button>
+      {% if drawer %}<a class="under" href="{{ routes.cart_url }}">View bag</a>{% endif %}
+    </div>
+  </form>
+{% endif %}
+</div>

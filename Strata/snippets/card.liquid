@@ -1,0 +1,35 @@
+{% liquid
+  assign variant = item.selected_or_first_available_variant
+  assign image = item.featured_image
+  assign color_count = 0
+  for option in item.options_with_values
+    assign name = option.name | downcase
+    if name == 'color' or name == 'colour' or name == 'colorway'
+      assign color_count = option.values.size
+    endif
+  endfor
+%}
+<article class="card">
+  <div class="card-frame">
+    <a href="{{ item.url }}" aria-label="{{ item.title | escape }}">
+      {% render 'photo', photo: image, sizes: '(max-width: 749px) 50vw, 33vw', alt: item.title %}
+      {% if item.images.size > 1 %}{% render 'photo', photo: item.images[1], class: 'alternate', sizes: '(max-width: 749px) 50vw, 33vw', alt: item.title %}{% endif %}
+    </a>
+    {% unless item.available %}<span class="badge">Sold out</span>
+    {% elsif item.tags contains 'new-drop' %}<span class="badge blue">New drop</span>
+    {% elsif item.tags contains 'selling-fast' %}<span class="badge blue">Selling fast</span>
+    {% elsif item.compare_at_price > item.price %}<span class="badge">Sale</span>{% endunless %}
+    {% if settings.wishlist %}<button class="save circle" type="button" data-save="{{ item.url }}" data-title="{{ item.title | escape }}" aria-label="Save {{ item.title | escape }}" aria-pressed="false">{% render 'icon', icon: 'heart' %}</button>{% endif %}
+  </div>
+  <div class="card-info">
+    <span class="micro muted">{{ item.type | default: item.vendor | escape }}</span>
+    <h3><a href="{{ item.url }}">{{ item.title | escape }}</a></h3>
+    <span class="muted">{% if color_count > 0 %}{{ color_count }} {% if color_count == 1 %}colorway{% else %}colorways{% endif %}{% endif %}</span>
+    <div class="row price">{% if item.price_varies %}<span>From</span>{% endif %}{{ item.price | money }}{% if item.compare_at_price > item.price and item.price_varies == false %}<s>{{ item.compare_at_price | money }}</s>{% endif %}</div>
+    {% if item.available %}
+      {% if item.has_only_default_variant and item.requires_selling_plan == false %}
+        {% form 'product', item, data-ajax: '' %}<input type="hidden" name="id" value="{{ variant.id }}"><button class="btn outline" type="submit">Quick add {% render 'icon', icon: 'plus' %}</button><p class="form-error" role="status"></p>{% endform %}
+      {% else %}<a class="btn outline" href="{{ item.url }}" data-quick>Quick shop {% render 'icon', icon: 'plus' %}</a>{% endif %}
+    {% else %}<a class="btn outline" href="{{ item.url }}">View product {% render 'icon', icon: 'right' %}</a>{% endif %}
+  </div>
+</article>

@@ -1,0 +1,16 @@
+{% assign title = name | prepend: 'Aeris 01 / ' %}
+<article class="card">
+  <div class="card-frame">
+    <button type="button" data-sample-src="{{ asset | append: '.webp' | asset_url }}" data-sample-title="{{ title | escape }}" aria-label="Preview {{ title | escape }}">
+      {% render 'photo', asset: asset, alt: title, w: 1254, h: 1254 %}
+    </button>
+    {% if badge %}<span class="badge blue">{{ badge }}</span>{% endif %}
+  </div>
+  <div class="card-info">
+    <span class="micro muted">Performance running</span>
+    <h3>Aeris 01</h3>
+    <span class="muted">{{ name }}</span>
+    <div class="price">$185.00</div>
+    <button class="btn outline" data-sample-src="{{ asset | append: '.webp' | asset_url }}" data-sample-title="{{ title | escape }}">Preview colorway {% render 'icon', icon: 'plus' %}</button>
+  </div>
+</article>

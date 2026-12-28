@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "1": {
+      "type": "product"
+    },
+    "2": {
+      "type": "related"
+    },
+    "accessories": {
+      "type": "add-ons"
+    }
+  },
+  "order": [
+    "1",
+    "accessories",
+    "2"
+  ]
+}

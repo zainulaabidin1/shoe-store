@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "1": {
+      "type": "page"
+    },
+    "2": {
+      "type": "editorial"
+    }
+  },
+  "order": [
+    "1",
+    "2"
+  ]
+}

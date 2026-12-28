@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "1": {
+      "type": "page",
+      "settings": {
+        "eyebrow": "Customer support"
+      }
+    }
+  },
+  "order": [
+    "1"
+  ]
+}

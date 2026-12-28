@@ -1,0 +1,108 @@
+{% if section.blocks.size > 0 %}
+<launch-deck class="hero{% if settings.display != 'Oswald' %} wide-type{% endif %}" aria-label="Featured releases" role="region" {% if section.settings.scroll and section.blocks.size > 1 %}data-scroll-deck{% endif %} style="--steps:{{ section.blocks.size | minus: 1 }}">
+<div class="hero-stage">
+  {% for block in section.blocks %}
+    {% liquid
+      assign b = block.settings
+      assign target = b.link | default: b.product.url
+      if target == blank
+        if collections.all.products_count == 1
+          assign target = collections.all.products.first.url
+        else
+          assign target = '#lineup'
+        endif
+      endif
+      assign cutout = b.art | append: '-cut.webp'
+      assign small_cutout = b.art | append: '-cut-640.webp'
+      assign has_cutout = false
+      if b.cutout != blank or b.image == blank
+        assign has_cutout = true
+      endif
+      assign load = 'lazy'
+      if forloop.first and section.index == 1
+        assign load = 'eager'
+      endif
+      assign phone = b.art | append: '-m.webp'
+      assign small_phone = b.art | append: '-m-600.webp'
+      if b.art == 'sky'
+        assign phone = 'mobile.webp'
+        assign small_phone = 'mobile-600.webp'
+      endif
+    %}
+    <div class="slide{% if b.light %} inverted{% endif %}" data-slide="{{ block.id }}" {% if has_cutout %}data-cutout{% endif %} style="--scene-tint:{{ b.tint }}" {% unless forloop.first %}inert{% endunless %} {{ block.shopify_attributes }}>
+      {% if has_cutout %}
+        <div class="shoe-layer">
+          {% if b.cutout != blank %}
+            {{ b.cutout | image_url: width: 1600 | image_tag: widths: '400, 600, 800, 1200, 1600', sizes: '(max-width: 749px) 100vw, 64vw', loading: load, alt: b.colorway }}
+          {% else %}
+            <img src="{{ cutout | asset_url }}" srcset="{{ small_cutout | asset_url }} 640w, {{ cutout | asset_url }} 1440w" sizes="(max-width: 749px) 100vw, 64vw" width="1440" height="1080" alt="{{ b.colorway | escape }}" loading="{{ load }}" {% if load == 'eager' %}fetchpriority="high"{% endif %}>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% unless has_cutout %}
+      <picture class="scene{% if b.image == blank %} sample{% endif %}">
+        {% if b.phone != blank %}
+          <source media="(max-width: 749px)" srcset="{{ b.phone | image_url: width: 400 }} 400w, {{ b.phone | image_url: width: 800 }} 800w, {{ b.phone | image_url: width: 1200 }} 1200w" sizes="100vw">
+        {% elsif b.image == blank %}
+          <source media="(max-width: 749px)" srcset="{{ small_phone | asset_url }} 600w, {{ phone | asset_url }} 1122w" sizes="100vw">
+        {% endif %}
+        {% render 'photo', photo:b.image, asset:b.art, alt:b.colorway, loading:load, w:1600, h:900 %}
+      </picture>
+      {% endunless %}
+      <div class="pitch">
+        <span class="eyebrow">{{ b.kicker | escape }}</span>
+        {% capture heading %}{{ b.title | escape }}{% if b.mark %}<sup>™</sup>{% endif %}{% endcapture %}
+        {% capture heading_class %}hero-title{% if b.title.size > 9 %} long{% endif %}{% endcapture %}
+        {% if forloop.first %}<h1 class="{{ heading_class }}">{{ heading }}</h1>{% else %}<h2 class="{{ heading_class }}">{{ heading }}</h2>{% endif %}
+        <p>{{ b.copy | escape }}</p>
+        <div class="row actions">
+          <a class="btn" href="{{ target }}">{{ b.cta | escape }} {% render 'icon', icon:'right' %}</a>
+          {% if section.settings.secondary != blank %}<a class="under" href="{{ section.settings.secondary_url | default: '#technology' }}">{{ section.settings.secondary | escape }}</a>{% endif %}
+        </div>
+      </div>
+      {% if b.note != blank %}
+        <details class="hotspot" style="--x:{{ b.x }}%;--y:{{ b.y }}%"><summary aria-label="{{ b.feature | escape }}">{% render 'icon', icon:'plus' %}</summary>
+          <div><strong>{{ b.feature | escape }}</strong><p>{{ b.note | escape }}</p></div>
+        </details>
+      {% endif %}
+      <div class="shade micro"><i style="--swatch:{{ b.swatch }}"></i>{{ b.colorway | escape }}</div>
+    </div>
+  {% endfor %}
+  {% if section.blocks.size > 1 %}
+    <div class="slide-controls row" aria-label="Colorway controls">
+      <button class="circle" aria-label="Previous slide" data-step="-1">{% render 'icon', icon:'left' %}</button>
+      <button class="circle" aria-label="Next slide" data-step="1">{% render 'icon', icon:'right' %}</button>
+      <span class="counter row micro" aria-live="polite"><b>01</b><span class="track" style="--total:{{ section.blocks.size }}"></span>0{{ section.blocks.size }}</span>
+    </div>
+  {% endif %}
+  <button class="scroll-cue micro row" aria-label="Continue campaign">Scroll to explore {% render 'icon', icon:'down' %}</button>
+</div>
+</launch-deck>
+{% endif %}
+{% schema %}
+{
+ "name":"Launch carousel","max_blocks":6,
+ "settings":[{"type":"checkbox","id":"scroll","label":"Scroll through colorways","default":true},{"type":"text","id":"secondary","label":"Secondary link text","default":"Explore tech"},{"type":"url","id":"secondary_url","label":"Secondary link"}],
+ "blocks":[{"name":"Campaign","type":"campaign","settings":[
+ {"type":"image_picker","id":"cutout","label":"Transparent foreground image","info":"Use a transparent PNG or WebP to animate the shoe separately."},
+ {"type":"color","id":"tint","label":"Studio background","default":"#dce2ed"},
+ {"type":"image_picker","id":"image","label":"Desktop • 16:9"},
+ {"type":"image_picker","id":"phone","label":"Mobile • 4:5"},
+ {"type":"select","id":"art","label":"Built-in campaign","default":"sky","options":[{"label":"Glacier","value":"sky"},{"label":"Carbon","value":"onyx"},{"label":"Sand","value":"ember"}]},
+ {"type":"checkbox","id":"light","label":"Light copy on dark photos","default":false},
+ {"type":"text","id":"kicker","label":"Eyebrow","default":"Performance running"},
+ {"type":"text","id":"title","label":"Heading","default":"Aeris 01"},
+ {"type":"checkbox","id":"mark","label":"Trademark symbol","default":true},
+ {"type":"text","id":"copy","label":"Description","default":"Featherlight cushioning. Explosive energy return. Engineered for your daily run."},
+ {"type":"text","id":"cta","label":"Button","default":"Shop Aeris 01"},
+ {"type":"product","id":"product","label":"Product"},
+ {"type":"url","id":"link","label":"Override link"},
+ {"type":"text","id":"colorway","label":"Colorway","default":"Glacier / Cobalt"},
+ {"type":"color","id":"swatch","label":"Swatch","default":"#1f4bff"},
+ {"type":"text","id":"feature","label":"Hotspot title","default":"AeroPlate"},
+ {"type":"text","id":"note","label":"Hotspot description","default":"A curved plate sits inside the foam to guide your foot from landing to toe-off."},
+ {"type":"range","id":"x","min":20,"max":90,"step":1,"default":78,"label":"Hotspot horizontal"},
+ {"type":"range","id":"y","min":20,"max":75,"step":1,"default":57,"label":"Hotspot vertical"}
+ ]}],"presets":[{"name":"Launch carousel","blocks":[{"type":"campaign"}]}]
+}
+{% endschema %}

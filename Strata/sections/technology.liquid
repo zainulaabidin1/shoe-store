@@ -1,0 +1,37 @@
+<section class="technology space" id="technology">
+  <div class="shell">
+    <div class="section-heading" data-reveal><span class="eyebrow">{{ section.settings.kicker | escape }}</span><h2>{{ section.settings.title | escape }}</h2></div>
+    <div class="tech-grid">
+      <div class="tech-visual" data-tech-visual>
+        {% for block in section.blocks %}
+          {% assign fallback = block.settings.art %}
+          <div class="frame tech-frame{% unless forloop.first %} after{% endunless %}" data-tech-frame="{{ forloop.index0 }}">
+            {% render 'photo', photo: block.settings.image, asset: fallback, alt: block.settings.title, sizes: '(max-width: 749px) 100vw, 54vw' %}
+          </div>
+        {% endfor %}
+        <progress max="{{ section.blocks.size | at_least: 1 }}" value="1" aria-label="Technology chapters"></progress>
+      </div>
+      <div class="tech-copy">
+        {% for block in section.blocks %}
+        <div class="tech-chapter" data-chapter="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <span class="micro">0{{ forloop.index }} / {{ block.settings.label | escape }}</span>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <div class="prose">{{ block.settings.copy }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Scroll technology story","max_blocks":5,"settings":[
+ {"type":"text","id":"kicker","label":"Eyebrow","default":"Inside the Aeris 01"},
+ {"type":"text","id":"title","label":"Heading","default":"Built to move"}
+],"blocks":[{"type":"chapter","name":"Chapter","settings":[
+ {"type":"image_picker","id":"image","label":"Portrait image"},
+ {"type":"select","id":"art","label":"Built-in image","default":"detail","options":[{"value":"detail","label":"Material close-up"},{"value":"glacier","label":"Glacier profile"},{"value":"run","label":"Running editorial"}]},
+ {"type":"text","id":"label","label":"Material","default":"Upper"},
+ {"type":"text","id":"title","label":"Heading","default":"Air through every layer."},
+ {"type":"richtext","id":"copy","label":"Copy","default":"<p>Open-knit mesh lets air pass through the upper. Thin overlays support the midfoot and keep the toe box flexible.</p>"}
+]}],"presets":[{"name":"Scroll technology story","blocks":[{"type":"chapter"},{"type":"chapter","settings":{"art":"glacier","label":"Midsole","title":"A smoother toe-off.","copy":"<p>A curved sole rolls forward as you move from landing to toe-off.</p>"}},{"type":"chapter","settings":{"art":"run","label":"Outsole","title":"Grip where you land.","copy":"<p>Rubber covers the heel and forefoot where the outsole meets the pavement.</p>"}}]}]}
+{% endschema %}

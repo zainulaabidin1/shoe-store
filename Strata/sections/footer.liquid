@@ -1,0 +1,57 @@
+<footer class="footer">
+  <div class="shell footer-grid">
+    <div class="footer-news">
+      <span class="eyebrow">{{ section.settings.kicker | escape }}</span>
+      <h2>{{ section.settings.title | escape }}</h2>
+      <p>{{ section.settings.copy | escape }}</p>
+      {% form 'customer', class:'newsletter' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label for="Newsletter-{{ section.id }}" class="visually-hidden">Email address</label>
+        <div class="row"><input id="Newsletter-{{ section.id }}" name="contact[email]" type="email" placeholder="Your email address" autocomplete="email" value="{{ form.email | escape }}" required><button aria-label="Subscribe">{% render 'icon', icon:'right' %}</button></div>
+        {% if form.posted_successfully? %}<p role="status">Thanks for signing up.</p>{% endif %}
+        {{ form.errors | default_errors }}
+      {% endform %}
+    </div>
+    <div class="stack"><h3>Explore</h3>
+      {% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>
+      {% else %}<a href="{{ routes.all_products_collection_url }}">Shop all</a><a href="{{ routes.root_url }}#technology">Technology</a><a href="{{ routes.root_url }}#story">Our story</a>{% endfor %}
+    </div>
+    <div class="stack"><h3>Support</h3>
+      {% if settings.contact %}<a href="{{ settings.contact.url }}">Contact</a>{% endif %}
+      {% if settings.size_guide %}<a href="{{ settings.size_guide.url }}">Size guide</a>{% endif %}
+      {% for policy in shop.policies %}{% if policy.body != blank %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endif %}{% endfor %}
+      {% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">My account</a>{% endif %}
+      {% for link in section.settings.support.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}
+      <a href="{{ routes.search_url }}">Search</a>
+    </div>
+  </div>
+  <div class="shell footer-bottom between">
+    {% render 'brand' %}
+    {% if localization.available_countries.size > 1 or localization.available_languages.size > 1 %}
+      {% form 'localization', class:'market row' %}
+        {% if localization.available_countries.size > 1 %}
+          <select name="country_code" aria-label="Country and currency">
+            {% for country in localization.available_countries %}<option value="{{ country.iso_code }}"{% if country.iso_code == localization.country.iso_code %} selected{% endif %}>{{ country.name | escape }} ({{ country.currency.iso_code }})</option>{% endfor %}
+          </select>
+        {% endif %}
+        {% if localization.available_languages.size > 1 %}
+          <select name="language_code" aria-label="Language">
+            {% for language in localization.available_languages %}<option value="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>{{ language.endonym_name | escape }}</option>{% endfor %}
+          </select>
+        {% endif %}
+        <button class="btn outline">Apply</button>
+      {% endform %}
+    {% endif %}
+    <div class="payment row">{% for type in shop.enabled_payment_types %}{{ type | payment_type_svg_tag }}{% endfor %}</div>
+    <small>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</small>
+  </div>
+</footer>
+{% schema %}
+{"name":"Footer","settings":[
+ {"type":"text","id":"kicker","label":"Eyebrow","default":"The Strata newsletter"},
+ {"type":"text","id":"title","label":"Heading","default":"First on the list"},
+ {"type":"text","id":"copy","label":"Copy","default":"New colorways, release dates, and notes from the studio."},
+ {"type":"link_list","id":"menu","label":"Explore menu"},
+ {"type":"link_list","id":"support","label":"Support menu"}
+]}
+{% endschema %}

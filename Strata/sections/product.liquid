@@ -1,0 +1,44 @@
+<div class="shell product-page space">
+  <nav class="crumb micro" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> <span aria-hidden="true">/</span> <a href="{{ routes.all_products_collection_url }}">Shop</a> <span aria-hidden="true">/</span> <span aria-current="page">{{ product.title | escape }}</span></nav>
+  {% render 'product-stage', item:product, key:section.id, express:section.settings.express %}
+  {% if product.description != blank or product.metafields.custom.features != blank or product.metafields.custom.fit_and_care != blank %}
+    <section class="product-details" aria-label="Product details">
+      {% if product.description != blank %}
+        <div class="detail-overview"><span class="eyebrow">{{ product.type | escape }}</span><h2>Product overview</h2><div class="prose">{{ product.description }}</div></div>
+      {% endif %}
+      {% if product.metafields.custom.features != blank or product.metafields.custom.fit_and_care != blank %}
+        <div class="detail-specs">
+          {% if product.metafields.custom.features != blank %}
+            <details class="accordion" open><summary>Features &amp; materials {% render 'icon', icon:'plus' %}</summary>
+              <ul class="feature-list">
+                {% for feature in product.metafields.custom.features.value %}<li>{{ feature | escape }}</li>{% endfor %}
+              </ul>
+            </details>
+          {% endif %}
+          {% if product.metafields.custom.fit_and_care != blank %}
+            <details class="accordion" open><summary>Fit &amp; care {% render 'icon', icon:'plus' %}</summary><div class="prose">{{ product.metafields.custom.fit_and_care | metafield_tag }}</div></details>
+          {% endif %}
+        </div>
+      {% endif %}
+    </section>
+  {% endif %}
+  {% assign detail_image = product.metafields.custom.detail_image.value %}
+  {% assign detail_heading = product.metafields.custom.detail_heading.value %}
+  {% assign detail_copy = product.metafields.custom.detail_copy %}
+  {% if detail_image != blank %}
+    <section class="product-editorial">
+      <div class="frame">{% render 'photo', photo:detail_image, sizes:'(max-width: 749px) 100vw, 52vw', alt:product.title %}</div>
+      <div class="product-editorial-copy">
+        <h2>{{ detail_heading | default: 'A closer look' | escape }}</h2>
+        {% if detail_copy != blank %}<div class="prose">{{ detail_copy | metafield_tag }}</div>{% endif %}
+      </div>
+    </section>
+  {% endif %}
+  {% for block in section.blocks %}
+    {% if block.type == '@app' %}<div class="app-slot">{% render block %}</div>{% endif %}
+  {% endfor %}
+</div>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{"name":"Product information","settings":[{"type":"checkbox","id":"express","label":"Show accelerated checkout","default":false}],"blocks":[{"type":"@app"}]}
+{% endschema %}
